@@ -115,7 +115,7 @@ constexpr auto make_cv_write_packet(uint16_t cv_number, uint8_t byte) {
   packet.resize(sizeof(Command) + sizeof(cv_number) + sizeof(byte) +
                 sizeof(Crc8));
   auto first{begin(packet)};
-  auto last{uint32_2data(std::to_underlying(Command::CvRead), first)};
+  auto last{uint32_2data(std::to_underlying(Command::CvWrite), first)};
   last = uint16_2data(cv_number, last);
   *last++ = byte;
   *last = crc8({first, last});
